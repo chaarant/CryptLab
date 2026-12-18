@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CryptLab</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #0d1117;
+            color: #e6edf3;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        .wrapper {
+            width: 92%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+
+        header {
+            border-bottom: 1px solid #30363d;
+            background: #0d1117;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-content {
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #8b949e;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #e6edf3;
+        }
+
+        nav a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #58a6ff;
+            outline-offset: 2px;
+        }
+
+        /* INTRO */
+
+        .intro {
+            padding: 70px 0 45px;
+        }
+
+        .intro h1 {
+            margin: 0 0 12px;
+            font-size: 42px;
+            letter-spacing: -1px;
+        }
+
+        .intro p {
+            margin: 0;
+            max-width: 650px;
+            color: #8b949e;
+            font-size: 17px;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 22px;
+        }
+
+        .tech {
+            border: 1px solid #30363d;
+            background: #161b22;
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: #8b949e;
+            font-size: 13px;
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 40px 0;
+            scroll-margin-top: 70px;
+        }
+
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 5px;
+            font-size: 25px;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: #8b949e;
+            max-width: 700px;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 7px;
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+
+        .panel h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .muted {
+            color: #8b949e;
+        }
+
+        /* FORMS */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        textarea,
+        input {
+            width: 100%;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            color: #e6edf3;
+            border-radius: 5px;
+            padding: 11px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input[type="number"] {
+            max-width: 180px;
+        }
+
+        textarea:focus,
+        input:focus {
+            border-color: #58a6ff;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #238636;
+            color: white;
+            border: 1px solid rgba(240, 246, 252, 0.1);
+            border-radius: 5px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2ea043;
+        }
+
+        /* RESULTS */
+
+        .result-label {
+            color: #8b949e;
+            font-size: 13px;
+            margin: 17px 0 5px;
+        }
+
+        .output {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 5px;
+            padding: 12px;
+            overflow-wrap: anywhere;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 14px;
+        }
+
+        .success {
+            margin-top: 18px;
+            padding: 11px 13px;
+            border-left: 3px solid #3fb950;
+            background: rgba(46, 160, 67, 0.08);
+            color: #7ee787;
+        }
+
+        .error {
+            margin-top: 18px;
+            padding: 11px 13px;
+            border-left: 3px solid #f85149;
+            background: rgba(248, 81, 73, 0.08);
+            color: #ff7b72;
+        }
+
+        .note {
+            color: #8b949e;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .stat {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 5px;
+            padding: 16px;
+        }
+
+        .stat-name {
+            color: #8b949e;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 11px 10px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        th {
+            color: #8b949e;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .predicted-row {
+            background: rgba(88, 166, 255, 0.08);
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid #30363d;
+            margin-top: 50px;
+            padding: 25px 0 40px;
+            color: #8b949e;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                display: none;
+            }
+
+            .intro {
+                padding-top: 45px;
+            }
+
+            .intro h1 {
+                font-size: 34px;
+            }
+
+            .input-grid,
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<header>
+    <div class="wrapper header-content">
+
+        <div class="logo">
+            CryptLab
+        </div>
+
+        <nav>
+            <a href="#caesar">Caesar</a>
+            <a href="#rsa">RSA</a>
+            <a href="#aes">AES</a>
+            <a href="#analysis">Analysis</a>
+            <a href="#benchmark">Benchmark</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<main class="wrapper">
+
+    <!-- INTRO -->
+
+    <div class="intro">
+
+        <h1>CryptLab</h1>
+
+        <p>
+            A small cryptography project I built to experiment
+            with encryption algorithms, cryptanalysis, and some
+            of the math behind modern cryptography.
+        </p>
+
+        <div class="tech-list">
+            <span class="tech">Python</span>
+            <span class="tech">Flask</span>
+            <span class="tech">AES</span>
+            <span class="tech">RSA</span>
+            <span class="tech">Cryptanalysis</span>
+        </div>
+
+    </div>
+
+
+    <!-- CAESAR -->
+
+    <section id="caesar">
+
+        <div class="section-heading">
+
+            <h2>Caesar Cipher</h2>
+
+            <p>
+                Encrypt a message with a shift key and try to
+                recover the original key using brute force.
+            </p>
+
+        </div>
+
+
+        <div class="panel">
+
+            <form method="POST" action="/encrypt">
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Enter a message"
+                        required
+                    >{{ original if original else '' }}</textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="shift">
+                        Shift key
+                    </label>
+
+                    <input
+                        id="shift"
+                        type="number"
+                        name="shift"
+                        min="1"
+                        max="25"
+                        value="{{ shift if shift else 3 }}"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit">
+                    Encrypt and analyze
+                </button>
+
+            </form>
+
+        </div>
+
+
+        {% if encrypted %}
+
+        <div class="panel">
+
+            <h3>Result</h3>
+
+            <div class="result-label">
+                Ciphertext
+            </div>
+
+            <div class="output">
+                {{ encrypted }}
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat">
+                    <div class="stat-name">
+                        Original key
+                    </div>
+                    <div class="stat-value">
+                        {{ shift }}
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-name">
+                        Predicted key
+                    </div>
+                    <div class="stat-value">
+                        {{ predicted_key }}
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-name">
+                        Keys tested
+                    </div>
+                    <div class="stat-value">
+                        25
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="result-label">
+                Predicted plaintext
+            </div>
+
+            <div class="output">
+                {{ predicted_message }}
+            </div>
+
+
+            {% if prediction_correct %}
+
+            <div class="success">
+                Correct key recovered.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="panel">
+
+            <h3>Brute-force results</h3>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Key</th>
+                            <th>Possible plaintext</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for result in attack_results %}
+
+                        <tr
+                            {% if result.key == predicted_key %}
+                            class="predicted-row"
+                            {% endif %}
+                        >
+                            <td>{{ result.key }}</td>
+                            <td>{{ result.message }}</td>
+                            <td>{{ result.score }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- RSA -->
+
+    <section id="rsa">
+
+        <div class="section-heading">
+
+            <h2>RSA</h2>
+
+            <p>
+                Generate a small RSA key pair and see how
+                modular arithmetic is used for encryption
+                and decryption.
+            </p>
+
+        </div>
+
+
+        <div class="panel">
+
+            <form method="POST" action="/rsa">
+
+                <div class="input-grid">
+
+                    <div>
+                        <label for="p">
+                            Prime p
+                        </label>
+
+                        <input
+                            id="p"
+                            type="number"
+                            name="p"
+                            value="{{ rsa_p if rsa_p else 11 }}"
+                            min="2"
+                            required
+                        >
+                    </div>
+
+
+                    <div>
+                        <label for="q">
+                            Prime q
+                        </label>
+
+                        <input
+                            id="q"
+                            type="number"
+                            name="q"
+                            value="{{ rsa_q if rsa_q else 13 }}"
+                            min="2"
+                            required
+                        >
+                    </div>
+
+
+                    <div>
+                        <label for="rsa_message">
+                            Message number
+                        </label>
+
+                        <input
+                            id="rsa_message"
+                            type="number"
+                            name="rsa_message"
+                            value="{{ rsa_message if rsa_message is defined else 9 }}"
+                            min="0"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <button type="submit">
+                    Generate and encrypt
+                </button>
+
+            </form>
+
+
+            <p class="note">
+                This uses small prime numbers for demonstration.
+                It is not meant for protecting real data.
+            </p>
+
+
+            {% if rsa_error %}
+
+            <div class="error">
+                {{ rsa_error }}
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        {% if rsa_result %}
+
+        <div class="panel">
+
+            <h3>Key generation</h3>
+
+
+            <div class="stats">
+
+                <div class="stat">
+                    <div class="stat-name">n</div>
+                    <div class="stat-value">
+                        {{ rsa_n }}
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-name">φ(n)</div>
+                    <div class="stat-value">
+                        {{ rsa_phi }}
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-name">e</div>
+                    <div class="stat-value">
+                        {{ rsa_e }}
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="result-label">
+                Modulus
+            </div>
+
+            <div class="output">
+                n = {{ rsa_p }} × {{ rsa_q }} = {{ rsa_n }}
+            </div>
+
+
+            <div class="result-label">
+                Euler's totient
+            </div>
+
+            <div class="output">
+                φ(n) = ({{ rsa_p }} - 1)({{ rsa_q }} - 1)
+                = {{ rsa_phi }}
+            </div>
+
+
+            <div class="result-label">
+                Private exponent
+            </div>
+
+            <div class="output">
+                d = {{ rsa_d }}
+            </div>
+
+
+            <div class="result-label">
+                Public key
+            </div>
+
+            <div class="output">
+                ({{ rsa_e }}, {{ rsa_n }})
+            </div>
+
+
+            <div class="result-label">
+                Private key
+            </div>
+
+            <div class="output">
+                ({{ rsa_d }}, {{ rsa_n }})
+            </div>
+
+
+            <div class="result-label">
+                Ciphertext
+            </div>
+
+            <div class="output">
+                {{ rsa_ciphertext }}
+            </div>
+
+
+            <div class="result-label">
+                Recovered message
+            </div>
+
+            <div class="output">
+                {{ rsa_decrypted }}
+            </div>
+
+
+            {% if rsa_decrypted == rsa_message %}
+
+            <div class="success">
+                Message recovered successfully.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- AES -->
+
+    <section id="aes">
+
+        <div class="section-heading">
+
+            <h2>AES-256-GCM</h2>
+
+            <p>
+                Encrypt text using modern symmetric
+                authenticated encryption.
+            </p>
+
+        </div>
+
+
+        <div class="panel">
+
+            <form method="POST" action="/aes">
+
+                <div class="form-group">
+
+                    <label for="aes_message">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="aes_message"
+                        name="aes_message"
+                        placeholder="Enter a message"
+                        required
+                    >{{ aes_message if aes_message else '' }}</textarea>
+
+                </div>
+
+
+                <button type="submit">
+                    Encrypt
+                </button>
+
+            </form>
+
+
+            {% if aes_error %}
+
+            <div class="error">
+                {{ aes_error }}
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        {% if aes_result %}
+
+        <div class="panel">
+
+            <h3>Encryption result</h3>
+
+
+            <div class="result-label">
+                Key
+            </div>
+
+            <div class="output">
+                {{ aes_key }}
+            </div>
+
+
+            <div class="result-label">
+                Nonce
+            </div>
+
+            <div class="output">
+                {{ aes_nonce }}
+            </div>
+
+
+            <div class="result-label">
+                Ciphertext
+            </div>
+
+            <div class="output">
+                {{ aes_ciphertext }}
+            </div>
+
+
+            <div class="result-label">
+                Authentication tag
+            </div>
+
+            <div class="output">
+                {{ aes_tag }}
+            </div>
+
+
+            <div class="result-label">
+                Decrypted message
+            </div>
+
+            <div class="output">
+                {{ aes_decrypted }}
+            </div>
+
+
+            {% if aes_decrypted == aes_message %}
+
+            <div class="success">
+                Message encrypted and decrypted successfully.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ANALYSIS -->
+
+    <section id="analysis">
+
+        <div class="section-heading">
+
+            <h2>Security Analysis</h2>
+
+            <p>
+                Test the AES avalanche effect and compare
+                the observed entropy of plaintext and ciphertext.
+            </p>
+
+        </div>
+
+
+        <div class="panel">
+
+            <form method="POST" action="/analysis">
+
+                <div class="form-group">
+
+                    <label for="analysis_message">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="analysis_message"
+                        name="analysis_message"
+                        placeholder="Enter a message to analyze"
+                        required
+                    >{{ analysis_message if analysis_message else '' }}</textarea>
+
+                </div>
+
+
+                <button type="submit">
+                    Run analysis
+                </button>
+
+            </form>
+
+
+            {% if analysis_error %}
+
+            <div class="error">
+                {{ analysis_error }}
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        {% if analysis_result %}
+
+        <div class="panel">
+
+            <h3>Avalanche effect</h3>
+
+            <p class="muted">
+                One input bit is changed before encrypting
+                both 128-bit blocks with the same AES key.
+            </p>
+
+
+            <div class="stats">
+
+                <div class="stat">
+                    <div class="stat-name">
+                        Input bits changed
+                    </div>
+                    <div class="stat-value">
+                        1
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-name">
+                        Output bits changed
+                    </div>
+                    <div class="stat-value">
+                        {{ changed_bits }}/{{ total_bits }}
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-name">
+                        Change
+                    </div>
+                    <div class="stat-value">
+                        {{ "%.2f"|format(avalanche_percentage) }}%
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="result-label">
+                Original encrypted block
+            </div>
+
+            <div class="output">
+                {{ original_analysis_ciphertext }}
+            </div>
+
+
+            <div class="result-label">
+                Modified encrypted block
+            </div>
+
+            <div class="output">
+                {{ modified_analysis_ciphertext }}
+            </div>
+
+
+            <p class="note">
+                A single raw AES block is used only for this
+                experiment. ECB is not used by the main
+                encryption tool.
+            </p>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h3>Shannon entropy</h3>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <div class="stat-name">
+                        Plaintext
+                    </div>
+                    <div class="stat-value">
+                        {{ "%.4f"|format(plaintext_entropy) }}
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-name">
+                        AES ciphertext
+                    </div>
+                    <div class="stat-value">
+                        {{ "%.4f"|format(ciphertext_entropy) }}
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-name">
+                        Max bits / byte
+                    </div>
+                    <div class="stat-value">
+                        8
+                    </div>
+                </div>
+
+            </div>
+
+
+            <p class="note">
+                Short samples can produce noisy entropy
+                estimates, so these values are mainly useful
+                for experimentation.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- BENCHMARK -->
+
+    <section id="benchmark">
+
+        <div class="section-heading">
+
+            <h2>Benchmark</h2>
+
+            <p>
+                Time the encryption functions used in this
+                project over repeated runs.
+            </p>
+
+        </div>
+
+
+        <div class="panel">
+
+            <form method="POST" action="/benchmark">
+
+                <button type="submit">
+                    Run benchmark
+                </button>
+
+            </form>
+
+
+            {% if benchmark_error %}
+
+            <div class="error">
+                {{ benchmark_error }}
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        {% if benchmark_result %}
+
+        <div class="panel">
+
+            <h3>Results</h3>
+
+            <p class="muted">
+
+                {{ benchmark_iterations }}
+                iterations
+
+                ·
+
+                {{ benchmark_message_length }}
+                byte test message
+
+            </p>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Implementation</th>
+                            <th>Total</th>
+                            <th>Average</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+                                Caesar
+                            </td>
+
+                            <td>
+                                {{ "%.3f"|format(caesar_total) }}
+                                ms
+                            </td>
+
+                            <td>
+                                {{ "%.3f"|format(caesar_average) }}
+                                µs
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                AES-256-GCM
+                            </td>
+
+                            <td>
+                                {{ "%.3f"|format(aes_total) }}
+                                ms
+                            </td>
+
+                            <td>
+                                {{ "%.3f"|format(aes_average) }}
+                                µs
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Educational RSA
+                            </td>
+
+                            <td>
+                                {{ "%.3f"|format(rsa_total) }}
+                                ms
+                            </td>
+
+                            <td>
+                                {{ "%.3f"|format(rsa_average) }}
+                                µs
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <p class="note">
+
+                These are timings for the implementations
+                inside this project, not a standardized
+                comparison of the algorithms. The RSA demo
+                uses very small integers.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <footer>
+
+        CryptLab · Built with Python and Flask
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>
